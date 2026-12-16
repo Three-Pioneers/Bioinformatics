@@ -181,16 +181,43 @@ fcitx5-frontend-qt5 fcitx5-configtool
 ## GitHub
 
 ~~~bash
-sudo apt install git-all
+# 1. 更新软件包索引
+sudo apt update
 
-# 拉取最新代码
-git pull origin main
-# 查看哪些文件修改
-git status
+# 2. 安装 Git
+sudo apt install -y git
+
+# 设置用户名
+git config --global user.name "Three-Pioneers"
+
+# 设置邮箱
+git config --global user.email "15303336189@163.com"
+
+# 生成 SSH 密钥
+sudo apt install -y openssh-client
+ssh-keygen -t ed25519 -C "15303336189@163.com"
+
+# 复制输出添加到 Github 的 Settings → SSH and GPG keys → New SSH key
+cat ~/.ssh/id_ed25519.pub
+
+# 测试连接，输出：Hi Three-Pioneers! You've successfully authenticated... 说明成功
+ssh -T git@github.com
+
+# 克隆仓库
+git clone git@github.com:Three-Pioneers/Bioinformatics.git
+~~~
+
+~~~bash
 # 添加所有修改过的文件（最常用）
 git add .
 # 提交修改到本地仓库
 git commit -m "清晰描述本次修改的内容"
 # 推送到远程仓库
 git push
+
+# 查看哪些文件修改
+git status
+# 拉取最新代码
+git pull
 ~~~
+
