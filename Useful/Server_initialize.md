@@ -7,3 +7,14 @@
 5. Linux 软件源和 conda 源都改成中科大源
 6. 默认配置文件中修改每个用户的快捷键以及配置简单 conda 环境，避免启用 conda 耗时太久
 7. 难用流程使用 Snakemake 流程化，同时慢慢说服大家使用，以期所有流程形成 Shell + Snakemake + Python 的流程
+
+
+
+~~~bash
+ulimit -Sn 16384	# 设置总进程可以打开的文件数，对于 STAR 和 cellranger 有用，1024 的 16 倍
+~~~
+
+~~~bash
+umask 0002	# 设定文件权限，仅仅局限于非 root；我和家欢
+~~~
+
