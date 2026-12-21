@@ -67,8 +67,8 @@ Pin-Priority: -10
 less /etc/apt/sources.list.d/ubuntu.sources
 
 # 注：Ubuntu 26 和 <=24 的源配置文件不一样
-sudo sed -i 's|http://archive.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list.d/ubuntu.sources
-sudo sed -i 's|http://security.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list.d/ubuntu.sources
+sudo sed -i 's|http://archive.ubuntu.com|https://mirrors.ustc.edu.cn|g' /etc/apt/sources.list.d/ubuntu.sources
+sudo sed -i 's|http://security.ubuntu.com|https://mirrors.ustc.edu.cn|g' /etc/apt/sources.list.d/ubuntu.sources
 sudo apt update
 ~~~
 
@@ -144,7 +144,7 @@ gpg -n -q --import --import-options import-show /etc/apt/keyrings/packages.mozil
 # 适用于 Debian Trixie/Ubuntu Resolute 和 Newer：同时直接修改清华源
 sudo tee /etc/apt/sources.list.d/mozilla.sources > /dev/null << EOF
 Types: deb
-URIs: https://mirrors.tuna.tsinghua.edu.cn/mozilla/apt
+URIs: https://mirrors.ustc.edu.cn/mozilla/apt
 Suites: mozilla
 Components: main
 Signed-By: /etc/apt/keyrings/packages.mozilla.org.asc

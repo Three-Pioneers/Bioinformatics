@@ -13,6 +13,14 @@ if (length(args) != 6) {
 P_cutoff = as.numeric(args[4])	# args 默认传入字符串，数值型需要转化
 ~~~
 
+### 装包
+
+~~~R
+install.packages(c("BiocManager", "tidyverse", ))
+
+BiocManager::install(c("clusterProfiler", "DESeq2", ))
+~~~
+
 ### 载包
 
 ~~~R
